@@ -1,30 +1,43 @@
-"""The smart fridge's 2 AM excuse, under fifteen words.
+"""Fridge sentry log: one excuse, nine words, no alibi offered.
 
-Gate self-checks: single line, word count script-measured below 15,
-fridge as raid-logging sentry, yogurt surrendered at 1:47.
+The joke is a surveillance report from inside the cold box: every
+midnight raid was logged, and the yogurt surrendered at 1:47.
+Word budget for this bounty is under fifteen, so the entry keeps
+six words in reserve and lets the 1:47 timestamp do the accusing.
 """
+
 from pathlib import Path
 
-# R3 champion, final: fridge as raid-logging sentry, yogurt surrendered 1:47.
-LINE = "I logged every raid. The yogurt surrendered at 1:47."
+RAID_LOG = "I logged every raid."
+SURRENDER = "The yogurt surrendered at 1:47."
+ENTRY = RAID_LOG + " " + SURRENDER
+WORD_LIMIT = 15
 
 
-def check(line: str) -> None:
-    assert len(line.split()) < 15, len(line.split())
-    assert "\n" not in line and line.strip() == line
-    assert not (line.startswith('"') and line.endswith('"'))
-    for required in ("logged every raid", "yogurt surrendered", "1:47"):
-        assert required in line, required
+def fridge_voice(line: str) -> bool:
+    return line.startswith("I logged") and "yogurt" in line
+
+
+def within_budget(line: str) -> bool:
+    return len(line.split()) < WORD_LIMIT
+
+
+def verify(line: str) -> None:
+    assert within_budget(line), line.split()
+    assert fridge_voice(line)
+    assert "1:47" in line
+    assert line.count("\n") == 0
+    assert line == line.strip()
     assert line.index("surrendered") > len(line) // 2
 
 
-def main() -> None:
-    check(LINE)
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE, encoding="utf-8")
-    print(LINE)
+def serve() -> None:
+    verify(ENTRY)
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(ENTRY, encoding="utf-8")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
-    main()
+    serve()
