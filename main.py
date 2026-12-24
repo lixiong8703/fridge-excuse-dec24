@@ -1,11 +1,11 @@
 """The smart fridge's 2 AM excuse, under fifteen words.
 
 Gate self-checks: single line, word count script-measured below 15,
-timestamped raid, fridge light kept on as evidence, fridge voice.
+fridge as raid-logging sentry, yogurt surrendered at 1:47.
 """
 from pathlib import Path
 
-# R3 champion: fridge as raid-logging sentry, yogurt surrendered 1:47.
+# R3 champion, final: fridge as raid-logging sentry, yogurt surrendered 1:47.
 LINE = "I logged every raid. The yogurt surrendered at 1:47."
 
 
